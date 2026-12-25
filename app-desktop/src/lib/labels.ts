@@ -1,0 +1,33 @@
+// German names of the license fields, for the form and the conflict list.
+import type { LicenseFieldName } from '../../../clients/core/src/types';
+
+export const FIELD_LABELS: Record<LicenseFieldName, string> = {
+  description: 'Name',
+  product: 'Produkt',
+  version: 'Version',
+  registered_name: 'Registrierter Name',
+  email: 'E-Mail-Adresse',
+  license_key: 'Lizenzschlüssel',
+  additional_key: 'Zusätzlicher Schlüssel',
+  download_url: 'Download-URL',
+  username: 'Benutzername',
+  password: 'Kennwort',
+  two_fa_secret: '2FA-Geheimnis',
+  two_fa_enabled: '2FA aktiviert',
+  purchase_date: 'Kaufdatum',
+  expiry_date: 'Gültig bis',
+  expiry_date_norm: 'Gültig bis (normalisiert)',
+  order_number: 'Bestellnummer',
+  category: 'Kategorie',
+  notes: 'Anmerkungen',
+  status: 'Status',
+  icon: 'Symbol (URL)',
+  installations_count: 'Erlaubte Installationen',
+  is_archived: 'Archiviert',
+  vendor: 'Hersteller',
+  license_type: 'Lizenzart',
+  price_cents: 'Preis',
+  currency: 'Währung',
+  billing_cycle: 'Zahlweise',
+  installed_on: 'Installiert auf',
+};

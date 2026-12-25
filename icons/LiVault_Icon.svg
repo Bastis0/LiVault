@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="95 540 404 404" role="img" aria-labelledby="title">
+<title id="title">LiVault</title>
+<defs>
+ <linearGradient id="tile" x1=".15" y1="0" x2=".7" y2="1"><stop stop-color="#327e57"/><stop offset="1" stop-color="#003a25"/></linearGradient>
+ <linearGradient id="bottom" x2=".7" y2="1"><stop stop-color="#a1d978"/><stop offset="1" stop-color="#7dc369"/></linearGradient>
+ <linearGradient id="middle" x2=".7" y2="1"><stop stop-color="#c1ef8e"/><stop offset="1" stop-color="#a7e174"/></linearGradient>
+ <linearGradient id="top" x2=".5" y2="1"><stop stop-color="#fffff8"/><stop offset="1" stop-color="#f8faef"/></linearGradient>
+ <linearGradient id="key" x2=".2" y2="1"><stop stop-color="#28734b"/><stop offset="1" stop-color="#06482c"/></linearGradient>
+</defs>
+<rect x="103" y="555" width="388" height="374" rx="88" fill="url(#tile)" stroke="#06472c" stroke-width="1"/>
+<path d="M179 787 275 843q23 13 47 0l96-57 9 6q18 15-1 30l-102 59q-24 13-47 0l-104-60q-20-14-2-29Z" fill="url(#bottom)"/>
+<path d="M183 727 276 780q23 12 46 0l94-54 10 6q19 15 0 30l-103 61q-24 14-48 0l-102-59q-20-14-3-29Z" fill="url(#middle)"/>
+<path d="M278 613Q299 600 320 613l103 59q25 16 0 32l-103 59q-21 12-42 0l-104-59q-23-15 0-31Z" fill="url(#top)"/>
+<path fill="url(#key)" fill-rule="evenodd" d="M322 639c17 0 32 10 32 24s-14 25-32 25q-9 0-16-3l-25 14 2 4q3 7-4 10-5 2-8-4l-2-3-5 3 3 3q3 6-4 7-5 2-9-5-7 4-13 0-8-5 0-12l50-30q-1-4-1-8c0-14 15-25 32-25Zm2 14c-7 0-12 4-12 9s5 9 12 9 12-4 12-9-5-9-12-9Z"/>
+</svg>

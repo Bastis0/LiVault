@@ -1,0 +1,15 @@
+/* Design tokens shared with the web app */
+@import "../../app/src/shared/themes.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: rgb(var(--lv-bg));
+  color: rgb(var(--lv-ink));
+}

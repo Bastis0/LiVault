@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Desktop default capability: core APIs. The app-owned commands (sqlite_*, secret_*, http_request, save_*) need no permission entries in Tauri 2; permissions only gate plugins and core commands. The dialog plugin is used from Rust only (save-as for attachments), so it needs no frontend permission.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

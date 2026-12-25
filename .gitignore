@@ -1,0 +1,47 @@
+# Runtime data (enthält echte Lizenzdaten) - NICHT ins Repo
+data.csv
+app/data/
+app/server.log
+app/server/uploads/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Build-Ausgaben
+app/dist/
+app/dist-server/
+Website/dist/
+app-desktop/dist/
+app-desktop/src-tauri/target/
+app-desktop/src-tauri/gen/schemas/
+# Android signing keys never belong in the repo
+*.jks
+*.keystore
+keystore.properties
+app-desktop/releases/
+releases/
+
+# Abhängigkeiten
+node_modules/
+
+# Umgebungsvariablen
+.env
+.env.*
+
+# System
+.DS_Store
+Thumbs.db
+
+# Client-Pakete
+clients/**/node_modules/
+clients/**/dist/
+
+# TypeScript Build-Cache
+*.tsbuildinfo
+
+# Öffentlicher GitHub-Spiegel (nur aus HEAD erzeugt, tools/export-github.sh)
+Github/
+
+# Symbolentwürfe
+icons/Variante-*/

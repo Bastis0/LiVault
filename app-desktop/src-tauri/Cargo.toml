@@ -1,0 +1,61 @@
+[package]
+name = "livault-desktop"
+version = "0.1.0"
+description = "LiVault Desktop"
+license = "AGPL-3.0-only"
+edition = "2021"
+
+[lib]
+# Tauri 2 expects the lib crate to expose a run() entry point (see lib.rs)
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+# SQLCipher compiled into the binary (no system SQLite mixture). Crypto back end
+# is the system OpenSSL (present on this machine); if AppImage portability ever
+# becomes an issue, switch the feature to "bundled-sqlcipher-vendored-openssl".
+rusqlite = { version = "0.44", default-features = false, features = ["bundled-sqlcipher"] }
+# keyring 3 has no default platform store; pick them explicitly.
+# sync-secret-service: read/write against org.freedesktop.secrets (GNOME/KWallet)
+# with crypto-rust (pure Rust crypto, no OpenSSL tie-in on this side).
+keyring = { version = "3.6", features = ["apple-native", "windows-native", "sync-secret-service", "crypto-rust"] }
+# Blocking client used inside spawn_blocking only. reqwest 0.13 "default-tls"
+# resolves to rustls, so the HTTP side has no OpenSSL dependency of its own.
+reqwest = { version = "0.13", features = ["blocking"] }
+# Copies on a NAS (src/offsite). smb2 is young and changes fast, so its version is
+# fixed; check the release notes and run the SMB tests before raising it.
+smb2 = "=0.45.0"
+tokio = { version = "1", features = ["rt", "net", "time"] }
+# Must stay the rustls version reqwest uses, it takes our TLS configuration.
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12", "aws_lc_rs"] }
+webpki-roots = "1"
+sha2 = "0.10"
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = { version = "0.9", features = ["os_rng"] }
+# Used by backup.rs for warnings (already in the tree via tauri) and for the
+# RFC3339 timestamps the backup reminder builds on.
+log = "0.4"
+time = { version = "0.3", default-features = false, features = ["std", "formatting"] }
+
+# Windows and Android have no system OpenSSL, so SQLCipher gets a vendored copy. Building
+# it needs Perl and a C toolchain (MSVC / Android NDK). Linux keeps the system
+# OpenSSL. Cargo unifies the features of both rusqlite declarations per target.
+[target.'cfg(any(windows, target_os = "android"))'.dependencies]
+rusqlite = { version = "0.44", default-features = false, features = ["bundled-sqlcipher-vendored-openssl"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+tauri-plugin-livault-android = { path = "plugins/livault-android" }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+
+[dev-dependencies]
+tempfile = "3"
+time = { version = "0.3", default-features = false, features = ["std", "formatting", "macros"] }

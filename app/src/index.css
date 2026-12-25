@@ -1,0 +1,123 @@
+@import './shared/themes.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn tokens; the design tokens themselves live in shared/themes.css */
+    --background: 0 0% 100%;
+    --foreground: 154 29% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 154 29% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 154 29% 11%;
+    --primary: 159 77% 24%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 150 17% 95%;
+    --secondary-foreground: 154 29% 11%;
+    --muted: 150 17% 95%;
+    --muted-foreground: 150 9% 36%;
+    --accent: 146 14% 90%;
+    --accent-foreground: 154 29% 11%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 147 12% 86%;
+    --input: 152 8% 57%;
+    --ring: 159 77% 24%;
+    --radius: 0.5rem;
+  }
+
+  :root[data-design='timeline'] {
+    --foreground: 212 63% 16%;
+    --card-foreground: 212 63% 16%;
+    --popover-foreground: 212 63% 16%;
+    --primary: 220 81% 42%;
+    --secondary: 213 44% 95%;
+    --secondary-foreground: 212 63% 16%;
+    --muted: 213 44% 95%;
+    --muted-foreground: 216 22% 35%;
+    --accent: 215 49% 92%;
+    --accent-foreground: 212 63% 16%;
+    --border: 215 35% 89%;
+    --input: 214 21% 59%;
+    --ring: 220 81% 42%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 142 76% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 158 64% 45%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 142 76% 45%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 142 76% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 158 64% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 142 76% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.copy-locked,
+.copy-locked * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.copy-locked .copy-allowed,
+.copy-locked .copy-allowed * {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.copy-locked .copy-url,
+.copy-locked .copy-url * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--lv-line-strong));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.3);
+}

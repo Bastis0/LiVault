@@ -1,0 +1,61 @@
+/* Color tokens of the two designs (space separated RGB, see tailwind-tokens.cjs) and
+   the few rules of the shared license views that Tailwind cannot express. */
+:root {
+  --lv-brand: 14 107 77;
+  --lv-brand-dark: 11 70 53;
+  --lv-brand-soft: 221 237 229;
+  --lv-bg: 255 255 255;
+  --lv-surface: 241 245 243;
+  --lv-hover: 227 234 230;
+  --lv-line: 214 223 218;
+  --lv-line-strong: 136 153 145;
+  --lv-ink: 20 36 29;
+  --lv-side: 241 245 243;
+  --lv-side-ink: 43 59 52;
+  --lv-side-muted: 85 101 93;
+  --lv-side-hover: 227 234 230;
+  --lv-side-active: 221 237 229;
+  --lv-side-active-ink: 11 70 53;
+  --lv-side-line: 211 221 216;
+  --lv-font: 'Instrument Sans Variable';
+}
+
+:root[data-design='timeline'] {
+  --lv-brand: 20 80 196;
+  --lv-brand-dark: 11 58 156;
+  --lv-brand-soft: 220 232 248;
+  --lv-surface: 237 242 248;
+  --lv-hover: 226 234 245;
+  --lv-line: 218 226 237;
+  --lv-line-strong: 127 147 173;
+  --lv-ink: 15 39 66;
+  --lv-side: 15 39 66;
+  --lv-side-ink: 201 214 230;
+  --lv-side-muted: 169 187 208;
+  --lv-side-hover: 23 57 92;
+  --lv-side-active: 29 70 112;
+  --lv-side-active-ink: 255 255 255;
+  --lv-side-line: 42 71 103;
+  --lv-font: 'Albert Sans Variable';
+}
+
+/* The list reacts to its own width: it sits beside the detail view or below it.
+   The parent class outranks Tailwind's display utilities. */
+.lv-list { container-type: inline-size; }
+.lv-list .lv-from-520, .lv-list .lv-from-720, .lv-list .lv-from-900 { display: none; }
+.lv-list .lv-term { width: 38%; }
+@container (min-width: 520px) { .lv-list .lv-from-520 { display: table-cell; } .lv-list .lv-below-520 { display: none; } }
+@container (min-width: 720px) { .lv-list .lv-from-720 { display: table-cell; } .lv-list .lv-term { width: 28%; } }
+@container (min-width: 900px) { .lv-list .lv-from-900 { display: table-cell; } .lv-list .lv-term { width: 22%; } }
+
+.lv-sheet { container-type: inline-size; }
+.lv-calendar-wide { display: none; }
+@container (min-width: 500px) { .lv-calendar-wide { display: block; } .lv-calendar-narrow { display: none; } }
+
+/* Keeps long names readable where they run across the rosette. */
+.lv-on-pattern { text-shadow: 0 0 3px rgb(var(--lv-brand-dark)), 0 0 6px rgb(var(--lv-brand-dark)), 0 0 10px rgb(var(--lv-brand-dark)); }
+
+.lv-fade {
+  -webkit-mask-image: linear-gradient(#000 35%, transparent 72%);
+  mask-image: linear-gradient(#000 35%, transparent 72%);
+}

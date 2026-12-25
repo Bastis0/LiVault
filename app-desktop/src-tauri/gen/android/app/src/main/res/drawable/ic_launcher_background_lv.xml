@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Green gradient of the LiVault icon tile (top left to bottom right), see icons/icons.py. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="315" android:startColor="#327E57" android:endColor="#003A25" />
+</shape>
