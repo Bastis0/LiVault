@@ -87,7 +87,7 @@ immer in `ADDED_FIELDS`**, sonst schlagen die Feld-Tests der Kerns fehl.
 
 ## 3. Ein neues Design
 
-Beispiel: ein drittes Design „Slate". **Regeln:** [design-system/../design-system/LiVault/MASTER.md](../design-system/LiVault/MASTER.md)
+Beispiel: ein drittes Design „Slate". **Regeln:** [`design-system/LiVault/MASTER.md`](../design-system/LiVault/MASTER.md)
 (Farbtafeln, Fließtextgrößen, Fokus, Größen von Bedienflächen am Handy), Farben nur als Tokens.
 
 | # | Datei | Was |
