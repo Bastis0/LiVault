@@ -1,4 +1,4 @@
-# LiVault Anwenderhandbuch (0.8.0 / Server 1.10.0)
+# LiVault Anwenderhandbuch (0.8.0 / Server 1.10.1)
 
 LiVault verwaltet Ihre Softwarelizenzen: Einträge mit Schlüsseln, Ablaufdaten,
 Notizen und Dateianhängen, geschützt durch Anmeldung und Rollen. LiVault ist

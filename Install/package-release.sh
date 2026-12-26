@@ -69,7 +69,9 @@ rsync -a --delete \
 # --- Website/ (falls vorhanden) -------------------------------------------
 if [ -d "$WEBSITE_SRC_DIR" ]; then
   mkdir -p "$PKG_DIR/Website"
+  # livault/ holds the homepage handover material (internal notes), not part of the server.
   rsync -a --delete \
+    --exclude '/livault/' \
     --exclude 'node_modules/' \
     --exclude 'dist/' \
     --exclude '.env' \

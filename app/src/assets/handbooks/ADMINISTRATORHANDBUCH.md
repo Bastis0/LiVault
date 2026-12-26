@@ -1,4 +1,4 @@
-# LiVault Administratorhandbuch (Server 1.10.0 / Clients 0.8.0)
+# LiVault Administratorhandbuch (Server 1.10.1 / Clients 0.8.0)
 
 Für die Installation und Pflege des LiVault-Servers im Heimnetz und die
 Verteilung der Clients. LiVault ist freie Software unter der **GNU AGPL 3**
@@ -323,7 +323,7 @@ Server aus einem fremden Netz erreichbar sein soll.
 ## Client-Builds
 
 Werkzeuge, Befehle und Signierung für alle drei Plattformen:
-[`docs/BAUEN.md`](../../../../docs/BAUEN.md). Das Wichtigste:
+[`docs/BAUEN.md`](https://github.com/Bastis0/LiVault/blob/main/docs/BAUEN.md). Das Wichtigste:
 
 - **Linux:** in `app-desktop/` — `npx tauri build` → AppImage (FUSE nötig im
   Betrieb) + deb (needs libwebkit2gtk-4.1, libgtk-3).
