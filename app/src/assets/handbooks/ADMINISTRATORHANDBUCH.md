@@ -51,7 +51,7 @@ sudo ./install.sh      # Neuinstallation
 ## Updates
 
 ```bash
-# Neues Zip besorgen (selbst bauen: ../../docs/BAUEN.md) und auf das System kopieren:
+# Neues Zip besorgen (selbst bauen: docs/BAUEN.md im Quelltext) und auf das System kopieren:
 unzip livault-<version>.zip && cd livault-<version>/Install
 sudo ./update.sh
 ```
@@ -323,7 +323,7 @@ Server aus einem fremden Netz erreichbar sein soll.
 ## Client-Builds
 
 Werkzeuge, Befehle und Signierung für alle drei Plattformen:
-[`docs/BAUEN.md`](../../../docs/BAUEN.md). Das Wichtigste:
+[`docs/BAUEN.md`](../../../../docs/BAUEN.md). Das Wichtigste:
 
 - **Linux:** in `app-desktop/` — `npx tauri build` → AppImage (FUSE nötig im
   Betrieb) + deb (needs libwebkit2gtk-4.1, libgtk-3).

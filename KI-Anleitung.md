@@ -24,7 +24,7 @@ verschlüsseltem Backup. Es läuft im eigenen Netz; nichts geht zu einer Cloud.
 |---|---|
 | Server | Node 22, Express 5, SQLite (verschlüsselt, SQLCipher), als ES-Modul über `tsx` |
 | Web-App | React 19, Vite, Tailwind; wird vom Server ausgeliefert |
-| Client-Kern | TypeScript in `clients/core`: lokaler Speicher, Sync, Konflikte — vom Web-App-Code und den Apps genutzt |
+| Client-Kern | TypeScript in `clients/core`: lokaler Speicher, Sync, Konflikte — von den Apps genutzt |
 | Apps | Tauri 2 (Rust `src-tauri`), Linux (AppImage/deb), Windows (NSIS), Android |
 | Tests | Vitest (alle drei Pakete), `cargo test` (Rust), `tsc`, ESLint |
 | Sprache der Texte | Oberfläche, Handbücher, Commits deutsch; Bezeichner und Kommentare im Code englisch |
@@ -131,7 +131,7 @@ verbindlich. Das Wichtigste:
 | Jede Änderung an Lizenzen/Anhängen mit `recordChange`, Rechteänderungen in `withAccessTracking` | Geräte sehen sonst die Änderung nie (Idee 1) |
 | Datenbank immer über `db()`, nie ein Handle auf Modulebene | Der Restore wechselt die Verbindung — festgehaltene Handles zeigen danach ins Leere |
 | Datenbankdateien nur über `openDatabase`, Anhänge nur über `attachment-files.ts` | Verschlüsselung und SQLite-Sperren; die laufende Datei nie zusätzlich mit `fs` öffnen |
-| HTTP 410 + `code: "device_wipe"` nur für die Datenausgabe der entfernten Geräte | Apps löschen bei genau dieser Antwort serverseitige Daten — jede andere Verwendung löscht Nutzerdaten |
+| HTTP 410 + `code: "device_wipe"` nur für entfernte Geräte und gelöschte Konten, nie für fehlende Rechte | Apps löschen bei genau dieser Antwort serverseitige Daten — jede andere Verwendung löscht Nutzerdaten |
 | Geheimnisse (Kennwörter, Passphrasen) nie in Datenbank, Log, Tests oder Dokumentation | Sie liegen in `LIVAULT_SECRETS_DIR` bzw. Rust-Schlüsselbund, nie daneben |
 | `app/src/shared/` ohne etwas außer React, Farben nur Tokens | Idee 4 — sie werden mitgebaut |
 | Neue Routen voll qualifiziert (`/api/...`) und je Route Rechte prüfen | Kein Router nutzt `router.use(authenticateToken)`: Es würde Anmeldung und Geräte-Sync mit abfangen |

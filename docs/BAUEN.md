@@ -3,7 +3,7 @@
 LiVault besteht aus zwei Produkten mit getrennten Versionen: der **Server** (Web-API und
 Weboberfläche, `app/`) und den **Apps** (Linux, Windows, Android; `app-desktop/`). Beide bauen aus
 diesem Repository allein; fertige Installationspakete gibt es auf der
-[Projektseite](https://www.mertinkat.de/downloads/livault/).
+[Homepage](https://www.mertinkat.de/).
 
 Vor jedem Bau die Tests laufen lassen (Ablauf in [`./KI-Anleitung.md`](../KI-Anleitung.md),
 Abschnitt „Einrichten und prüfen"). Ein grünes Bauen allein ist kein Nachweis.
@@ -33,12 +33,12 @@ sudo ./install.sh                     # Neuinstallation; sudo ./update.sh für U
 `install.sh` legt `/opt/livault` an, richtet Node 22, einen Systembenutzer und eine systemd-Unit
 ein und baut Frontend und Website. Einstellungen (Port, `JWT_SECRET`, Ordner für Daten und
 Backups) stehen in `/etc/livault/livault.env`. Details, Updates, Rollback und Fehlersuche:
-[`Install/INSTALLATION.md`](Install/INSTALLATION.md) und
+[`Install/INSTALLATION.md`](../Install/INSTALLATION.md) und
 [Administratorhandbuch](../app/src/assets/handbooks/ADMINISTRATORHANDBUCH.md).
 
 Statt des Zips geht auch ein Git-Checkout (`git clone … && cd livault/Install && sudo ./install.sh`).
-Ohne systemd (Docker, eigener Prozessmanager): `cd app && npm ci && npm run build && npm run
-server` mit den Umgebungsvariablen aus [`app/TECHNICAL_OVERVIEW.md`](app/TECHNICAL_OVERVIEW.md)
+Ohne systemd (Docker, eigener Prozessmanager): `cd app && npm ci && npm run build && NODE_ENV=production npm run
+server` mit den Umgebungsvariablen aus [`app/TECHNICAL_OVERVIEW.md`](../app/TECHNICAL_OVERVIEW.md)
 (`JWT_SECRET` in Produktion Pflicht).
 
 ## Apps
@@ -68,7 +68,8 @@ Das AppImage braucht FUSE (`libfuse2`) auf dem Zielrechner, das deb `libwebkit2g
 ### Windows (Installer)
 
 Voraussetzungen: Node 22, Rust (Toolchain `stable-msvc`), Visual-Studio-Build-Tools mit
-„Desktop development with C++" (braucht rund 8 GB), Git. Dann:
+„Desktop development with C++" (braucht rund 8 GB), Git, Strawberry Perl (im `PATH` vor dem Perl von Git,
+sonst scheitert der SQLCipher-Bau). Dann:
 
 ```cmd
 cd app-desktop
@@ -113,6 +114,8 @@ braucht nichts zu ändern. Wer **eigene Bauten verteilt**, trägt die eigene Upd
 
 - Quell-URL und öffentlichen Schlüssel in `app-desktop/src-tauri/tauri.conf.json` (`plugins.updater.endpoints`,
   `plugins.updater.pubkey`) auf die eigene Installation ändern.
+- App-Kennung `identifier` in `tauri.conf.json` ändern und in `app-desktop/src-tauri/src/update.rs` die
+  Konstante `DOWNLOAD_BASE` (Adresse der Android-APK).
 - Signaturschlüssel-Paar nach der [Tauri-Anleitung](https://tauri.app/plugin/updater/) erzeugen
   (`npx tauri signer generate`), den öffentlichen Schlüssel in die Config tragen.
 - Bauten mit `TAURI_SIGNING_PRIVATE_KEY` und `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` in der Umgebung

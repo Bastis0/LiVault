@@ -4,7 +4,7 @@ Selbst gehostete Verwaltung für Softwarelizenzen: Schlüssel, Ablaufdaten, Noti
 Dateianhänge, mit Rollen, Freigaben, 2FA, Audit-Log und Backup. Gedacht für die private
 Nutzung im Heimnetz. Es gibt eine Web-App sowie Clients für Linux, Windows und Android,
 die eigenständig arbeiten oder mit dem Server synchronisieren. Quelltext: `https://github.com/Bastis0/LiVault`,
-fertige Installationspakete: `https://www.mertinkat.de/downloads/livault/`.
+fertige Installationspakete gibt es über die Homepage `https://www.mertinkat.de/`.
 
 ## Aufbau
 

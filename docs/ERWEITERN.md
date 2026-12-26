@@ -36,7 +36,7 @@ Grundregeln für alle Rezepte:
 
 ## 2. Neues Lizenzfeld
 
-Beispiel: ein Textfeld **Hersteller** (Spaltenname `vendor`, Anzeige „Hersteller"). Text ohne
+Beispiel: ein Textfeld **Kostenstelle** (Spaltenname `cost_center`, Anzeige „Kostenstelle"). Text ohne
 eigene Regeln ist der einfachste Fall. Zahlen und Datumsangaben brauchen zusätzlich die
 Normalisierung in Server wie Kern (siehe `price_cents`, `purchase_date`), die Reihenfolge bleibt
 gleich. Alle Stellen, in der Reihenfolge, in der sie zu bearbeiten sind:
@@ -71,7 +71,7 @@ steht der Feldname dort nicht, verliert der Import den Wert **still** (siehe Tab
 | 3, Export / 4 (Importdialog) | Server-Test (CSV-Spaltentest bzw. `license-fields.test.ts > CSV > exports and imports the new fields unchanged`) |
 | 5 (Kern-Typen) | Kern-, App- und Server-Tests schlagen **gleichzeitig** fehl, dazu `tsc` beider Apps |
 | 6 (`schema.sql`) | `app-desktop/test/schema.test.ts > schema.sql > has the same tables and indexes as the client core` |
-| 7 (`NEWER_FIELDS`) | `backup::tests::an_upgraded_vault_keeps_every_field_through_export_and_restore` (erst ohne die Anpassung, wenn die Spalte fehlt) |
+| 7 (`NEWER_FIELDS`) | **niemand** — die Sicherungstests laufen ohne das neue Feld durch und prüfen es dann nicht |
 | 8 (Web-Typen) | `tsc` (auch in der App, weil beide dieselben Quelldateien nutzen) |
 | 9 (Anzeige) | **niemand** — das Feld ist nie zu sehen; die Handprüfliste hat es |
 | 10 (Formulare) | **niemand** — das Feld ließe sich nirgends eintippen; die Handprüfliste hat es |
@@ -94,7 +94,7 @@ Beispiel: ein drittes Design „Slate". **Regeln:** [`design-system/LiVault/MAST
 |---|---|---|
 | 1 | `app/src/shared/design.ts` | Kennung in den Typ, Beschreibung in `DESIGNS` (beides ein Eintrag reicht, `isDesign` folgt der Liste) |
 | 2 | `app/src/shared/themes.css` | Token-Block `:root[data-design='slate']` (`--lv-*`, Schrift) mit Werten aus dem Design-System |
-| 3 | `app/src/index.css` | shadcn-Tokens für das neue Design (`--primary`, `--border`, `--ring`, …); `app-desktop` zieht dieselbe Datei bei sich |
+| 3 | `app/src/index.css` | shadcn-Tokens für das neue Design (`--primary`, `--border`, `--ring`, …); gilt nur für die Web-App, die Apps binden nur `themes.css` ein |
 | 4 | `app/server/routes/profile.ts` | Kennung in `DESIGNS` (der Server lehnt Unbekanntes an dieser Stelle ab) |
 | 5 | Ansicht prüfen | Liste, Leseeite, Formular und Telefonbreite in **beiden** bisherigen und dem neuen Design beieinander |
 
@@ -122,9 +122,10 @@ auf `/:id`).
 | 3 | `app/src/components/settings/…` und `app/src/lib/api.ts` | Bedienung und Aufruf in der Weboberfläche |
 | 4 | `app/server/__tests__/…` | Test anhand `helpers.ts` (setzt alle vier Datenpfade selbst); Fehlerpfad (401, 403, 400) mit testen |
 
-Das gleiche Muster für eine **Geräte-API**: `sync/`-Router, authentifiziert mit Geräte-Token, Antwort
-bei fehlender Erlaubnis **nur** mit 410 und `code: "device_wipe"` für Löschvorgänge — jede
-andere Semantik für diese Antwort ist verboten. Änderungen an Freigaben, Sichtbarkeit, Gruppen
+Das gleiche Muster für eine **Geräte-API**: `sync/`-Router, authentifiziert mit Geräte-Token. Fehlende
+Anmeldung oder Erlaubnis wird wie überall mit **401/403** beantwortet. **410 mit `code: "device_wipe"`
+niemals dafür verwenden:** Die Apps löschen daraufhin die Serverdaten. Diese Antwort gibt es nur für ein
+entferntes Gerät oder ein gelöschtes Konto. Änderungen an Freigaben, Sichtbarkeit, Gruppen
 oder Adminrechten nur in `withAccessTracking` (`sync/access.ts`), sonst behalten Geräte entzogene
 Einträge, bis der nächste volle Abgleich kommt.
 
@@ -151,14 +152,14 @@ Einstellung gehört **zum Gerät**, nicht zum Konto: Der Schlüssel liegt in `sy
 **Wer es meldet, wenn es vergessen wird:** fehlt der Eintrag in der Sicherung, **meldet ihn kein
 Test** — der Schlüssel würde still von der Sicherung ausgespart oder gerettet. Für die Trennung
 steht in `backup.rs` und dem Test für die Sicherungsformate jeweils ein Kommentar. Bei Schritt 3
-ist der Test `app-desktop/test/{backup,restore}-test.ts` die Kontrolle für die Formateinstellungen,
+sind die Rust-Tests in `backup.rs` die Kontrolle für die Sicherungsformate,
 `settings.test.ts` die für die Bedienung der Ansicht.
 
 ---
 
 ## 6. Ein natives Kommando in den Apps
 
-Beispiel: „In den Downloads-Ordner kopieren" für einen Anhang (es existiert als `fs.rs::save_attachment_to`).
+Beispiel: „In den Downloads-Ordner kopieren" für einen Anhang (Muster im Code: `fs.rs`, `save_attachment_as`).
 
 | # | Datei | Was |
 |---|---|---|
