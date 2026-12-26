@@ -173,7 +173,7 @@ sagen, was sie nicht geprüft hat, und die betroffenen Punkte nennen.
 
 ## 8. Stand, Grenzen, offene Punkte
 
-Stand: Server 1.10.0, Apps 0.8.0. Alle in der README genannten Funktionen sind eingebaut.
+Stand: Server 1.10.1, Apps 0.8.0. Alle in der README genannten Funktionen sind eingebaut.
 
 - **deb-Update aus der App heraus** (Linux-Paketverwaltung über die App) ist gebaut, aber auf einem
   echten System noch nicht gelaufen — ein guter erster Prüflauf.
